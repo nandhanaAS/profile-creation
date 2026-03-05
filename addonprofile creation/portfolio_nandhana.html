@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nandhana AS — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #c0392b;
+      --dark: #1a1a1a;
+      --mid: #555;
+      --light: #f5f3ef;
+      --white: #fff;
+      --border: #ddd;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: var(--dark);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 0; list-style: none;
+    }
+
+    .nav-links li { display: flex; align-items: center; }
+    .nav-links li + li::before {
+      content: '|';
+      color: var(--border);
+      margin: 0 14px;
+      font-size: .85rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--mid);
+      font-size: .88rem;
+      font-weight: 500;
+      letter-spacing: .4px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--red); }
+
+    /* ── HERO ── */
+    #home {
+      height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg { display: none; }
+
+    .hero-content {
+      position: relative; text-align: center;
+      animation: fadeUp .9s ease both;
+    }
+
+    .hero-greeting {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: 0;
+      line-height: 1.2;
+    }
+
+    .hero-greeting span { color: var(--red); }
+
+    .hero-sub {
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: var(--mid);
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .scroll-hint { display: none; }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 5%; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--red);
+      text-align: center;
+      margin-bottom: .5rem;
+      display: block;
+      width: 100%;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 56px; height: 3px;
+      background: var(--red);
+      margin: .6rem auto 0;
+      border-radius: 2px;
+    }
+
+    .section-header { text-align: center; margin-bottom: 4rem; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--light); }
+
+    .about-grid {
+      max-width: 800px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 0;
+    }
+
+    .about-sub {
+      text-align: center;
+      color: var(--mid); font-weight: 300;
+      font-size: 1rem; margin-bottom: 2.5rem;
+      letter-spacing: .3px;
+    }
+
+    .about-block {
+      border-left: 3px solid var(--border);
+      padding: 1.5rem 2rem;
+      margin-bottom: 1.5rem;
+      background: var(--white);
+      border-radius: 0 8px 8px 0;
+      font-size: .95rem;
+      line-height: 1.85;
+      color: #444;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+      transition: border-color .3s;
+    }
+    .about-block:hover { border-left-color: var(--red); }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--white); }
+
+    .skills-container {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem 3rem;
+    }
+
+    .skills-category {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 600px) {
+      .skills-container { grid-template-columns: 1fr; }
+    }
+
+    .skills-category-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: .8rem;
+      padding-bottom: .4rem;
+      border-bottom: 2px solid var(--light);
+      text-align: center;
+    }
+
+    .skills-category-title::before {
+      content: '◆ ';
+      color: var(--red);
+      font-size: .55rem;
+      vertical-align: middle;
+    }
+
+    .skills-tags {
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+      padding-left: 1rem;
+    }
+
+    .skill-tag {
+      font-size: .92rem;
+      color: var(--mid);
+      line-height: 1.7;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+
+    .skill-tag::before {
+      content: '—';
+      color: var(--red);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .skill-tag .icon { display: none; }
+
+    /* ── EDUCATION ── */
+    #achievements { background: var(--light); }
+
+    .timeline {
+      max-width: 700px; margin: 0 auto;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 18px; top: 0; bottom: 0;
+      width: 2px; background: var(--border);
+    }
+
+    .timeline-item {
+      display: flex; gap: 2rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .timeline-dot {
+      width: 38px; height: 38px; flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--red);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-size: .8rem; font-weight: 700;
+      position: relative; z-index: 1;
+      box-shadow: 0 0 0 4px var(--light);
+    }
+
+    .timeline-content {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 1.2rem 1.6rem;
+      flex: 1;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    }
+    .timeline-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--red);
+      margin-bottom: .3rem;
+    }
+    .timeline-content .date {
+      font-size: .8rem; color: var(--mid); letter-spacing: .5px;
+      margin-bottom: .4rem;
+    }
+    .timeline-content p { font-size: .9rem; color: #555; line-height: 1.6; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--white); }
+
+    .contact-wrapper {
+      max-width: 560px; margin: 0 auto;
+    }
+
+    .form-group {
+      display: flex; flex-direction: column; gap: .4rem;
+      margin-bottom: 1.4rem;
+    }
+
+    label {
+      font-size: .82rem; font-weight: 500;
+      color: var(--mid); letter-spacing: .5px; text-transform: uppercase;
+    }
+
+    input, textarea {
+      padding: .85rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      background: var(--light);
+      color: var(--dark);
+      transition: border-color .2s, box-shadow .2s;
+      resize: vertical;
+      outline: none;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(192,57,43,.1);
+    }
+
+    textarea { min-height: 120px; }
+
+    .btn-submit {
+      width: 100%; padding: 1rem;
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem; font-weight: 500;
+      letter-spacing: 1px; text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-submit:hover { background: #a93226; transform: translateY(-2px); }
+    .btn-submit:active { transform: translateY(0); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: #aaa;
+      padding: 2.5rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.2rem;
+    }
+
+    .social-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .social-links a {
+      color: #aaa; text-decoration: none;
+      font-size: .85rem; letter-spacing: .3px;
+      transition: color .2s;
+      display: flex; align-items: center; gap: .3rem;
+    }
+    .social-links a:hover { color: var(--red); }
+    .social-links a span { font-size: .7rem; }
+
+    .footer-copy { font-size: .8rem; }
+
+    .back-top {
+      color: #aaa; text-decoration: none; font-size: .8rem;
+      display: flex; align-items: center; gap: .4rem;
+      transition: color .2s;
+    }
+    .back-top:hover { color: var(--red); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      nav { padding: 0 4%; }
+      .nav-links { gap: 0; }
+      .nav-links li + li::before { margin: 0 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Nandhana AS</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1 class="hero-greeting">Hi, I'm <span>Nandhana!</span></h1>
+    <p class="hero-sub">Web Technology Student &amp; Creative Developer</p>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <h2 class="section-title">About Me</h2>
+  </div>
+  <p class="about-sub reveal">Thanks for your interest — here's a quick story about me</p>
+  <div class="about-grid">
+    <div class="about-block reveal">
+      I'm Nandhana AS, a passionate Web Technology student currently pursuing my degree at Vimala College (2023–2026). I love building beautiful, functional web experiences and am always eager to learn new technologies and design trends. My journey in tech began with a strong foundation in academics, and I continue to grow every day through projects, exploration, and collaboration.
+    </div>
+    <div class="about-block reveal">
+      Beyond code, I am a curious and driven individual who values creativity, problem-solving, and continuous learning. I believe great web experiences come from a blend of solid technical skills and thoughtful design. I'm excited about the opportunities that lie ahead in the world of web development and look forward to making my mark in the tech industry.
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <h2 class="section-title">My Skills</h2>
+  </div>
+  <div class="skills-container reveal">
+
+    <div class="skills-category">
+      <div class="skills-category-title">Web Technologies</div>
+      <div class="skills-tags">
+        <span class="skill-tag"><span class="icon">🌐</span> HTML5</span>
+        <span class="skill-tag"><span class="icon">🎨</span> CSS3</span>
+        <span class="skill-tag"><span class="icon">⚡</span> JavaScript</span>
+        <span class="skill-tag"><span class="icon">📱</span> Responsive Design</span>
+        <span class="skill-tag"><span class="icon">🔧</span> Bootstrap</span>
+      </div>
+    </div>
+
+    <div class="skills-category">
+      <div class="skills-category-title">Programming</div>
+      <div class="skills-tags">
+        <span class="skill-tag"><span class="icon">🐍</span> Python</span>
+        <span class="skill-tag"><span class="icon">☕</span> Java</span>
+        <span class="skill-tag"><span class="icon">🗄️</span> SQL</span>
+        <span class="skill-tag"><span class="icon">💻</span> C Programming</span>
+      </div>
+    </div>
+
+    <div class="skills-category">
+      <div class="skills-category-title">Tools & Concepts</div>
+      <div class="skills-tags">
+        <span class="skill-tag"><span class="icon">🗂️</span> Git & GitHub</span>
+        <span class="skill-tag"><span class="icon">🎨</span> UI/UX Basics</span>
+        <span class="skill-tag"><span class="icon">🖥️</span> VS Code</span>
+        <span class="skill-tag"><span class="icon">🌩️</span> Web Hosting</span>
+        <span class="skill-tag"><span class="icon">🔍</span> Problem Solving</span>
+      </div>
+    </div>
+
+    <div class="skills-category">
+      <div class="skills-category-title">Soft Skills</div>
+      <div class="skills-tags">
+        <span class="skill-tag"><span class="icon">🤝</span> Teamwork</span>
+        <span class="skill-tag"><span class="icon">💡</span> Creative Thinking</span>
+        <span class="skill-tag"><span class="icon">🗣️</span> Communication</span>
+        <span class="skill-tag"><span class="icon">⏱️</span> Time Management</span>
+        <span class="skill-tag"><span class="icon">📚</span> Quick Learner</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="achievements">
+  <div class="section-header">
+    <h2 class="section-title">Education</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">V</div>
+      <div class="timeline-content">
+        <h3>Vimala College</h3>
+        <div class="date">2023 – 2026</div>
+        <p>Bachelor's in Web Technology — Building expertise in web development, programming, and digital design through hands-on projects and coursework.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">S</div>
+      <div class="timeline-content">
+        <h3>Sakthan School</h3>
+        <div class="date">2021 – 2023</div>
+        <p>Higher Secondary Education — Developed a strong academic foundation and a growing interest in technology and computing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <h2 class="section-title">Contact</h2>
+  </div>
+  <div class="contact-wrapper reveal">
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Your name" />
+    </div>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="your@email.com" />
+    </div>
+    <div class="form-group">
+      <label for="number">Number</label>
+      <input type="tel" id="number" placeholder="+91 00000 00000" />
+    </div>
+    <div class="form-group">
+      <label for="message">Message</label>
+      <textarea id="message" placeholder="Write your message…"></textarea>
+    </div>
+    <button class="btn-submit" onclick="alert('Message sent!')">Submit</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="social-links">
+    <a href="#">LinkedIn <span>➲</span></a>
+    <a href="#">Instagram <span>➲</span></a>
+    <a href="#">GitHub <span>➲</span></a>
+    <a href="#">Twitter <span>➲</span></a>
+  </div>
+  <span class="footer-copy">© 2026 Nandhana AS. All rights reserved.</span>
+
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
